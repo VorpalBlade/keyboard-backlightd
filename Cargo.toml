@@ -2,13 +2,13 @@
 authors = ["Arvid Norlander"]
 categories = ["command-line-utilities", "hardware-support"]
 description = "Keyboard backlight timeout daemon for laptops"
-edition = "2021"
+edition = "2024"
 exclude = ["/pkgs"]
 keywords = ["keyboard", "backlight", "laptop", "thinkpad"]
 license = "GPL-3.0-only"
 name = "keyboard-backlightd"
 repository = "https://github.com/VorpalBlade/keyboard-backlightd"
-rust-version = "1.85.0"
+rust-version = "1.100.0"
 version = "0.1.11"
 
 [profile.release]
@@ -30,22 +30,18 @@ targets = [
 ]
 
 [dependencies]
-anyhow = { version = "1.0.102", features = ["backtrace"] }
-clap = { version = "4.5.61", features = [
+anyhow = { version = "1.0.105", features = ["backtrace"] }
+clap = { version = "4.6.10", features = [
     "derive",
     "error-context",
     "help",
     "std",
 ], default-features = false }
-env_logger = { version = "0.11.10", default-features = false }
+env_logger = { version = "0.11.13", default-features = false }
 evdev-rs = "0.6.3"
-log = "0.4.30"
-nix = { version = "0.31.3", default-features = false, features = [
+log = "0.4.35"
+nix = { version = "0.32.0", default-features = false, features = [
     "event",
     "inotify",
 ] }
-smallvec = { version = "1.15.1", features = [
-    "const_generics",
-    "const_new",
-    "union",
-] }
+smallvec = { version = "2.0.0" }

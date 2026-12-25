@@ -6,7 +6,6 @@ use std::time::Duration;
 use std::time::Instant;
 
 use log::debug;
-use smallvec::smallvec;
 use smallvec::SmallVec;
 
 use crate::flags::Cli;
@@ -46,7 +45,7 @@ pub(crate) fn run_policy(
     unreachable!("There should always be a sleep action!");
 }
 
-fn policy(state: &mut State, settings: &Cli) -> SmallVec<[PolicyAction; 2]> {
+fn policy(state: &mut State, settings: &Cli) -> SmallVec<PolicyAction, 2> {
     let now = Instant::now();
     let led_timeout = Duration::from_millis(settings.timeout.into());
 
@@ -54,20 +53,20 @@ fn policy(state: &mut State, settings: &Cli) -> SmallVec<[PolicyAction; 2]> {
         if now > keep.until {
             state.keep = None;
         } else {
-            return smallvec![
+            return SmallVec::from([
                 PolicyAction::SetLed(state.requested_brightness),
-                PolicyAction::Sleep(Some(keep.until - now))
-            ];
+                PolicyAction::Sleep(Some(keep.until - now)),
+            ]);
         }
     }
 
     if (now - state.last_input) > led_timeout {
         // Turn off LED, sleep until input
-        smallvec![PolicyAction::SetLed(0), PolicyAction::Sleep(None)]
+        SmallVec::from([PolicyAction::SetLed(0), PolicyAction::Sleep(None)])
     } else {
-        smallvec![
+        SmallVec::from([
             PolicyAction::SetLed(state.requested_brightness),
-            PolicyAction::Sleep(Some(led_timeout))
-        ]
+            PolicyAction::Sleep(Some(led_timeout)),
+        ])
     }
 }

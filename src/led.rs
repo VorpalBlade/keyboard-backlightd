@@ -98,8 +98,10 @@ impl Led {
     pub fn brightness_maybe_cached(&mut self) -> anyhow::Result<u32> {
         // If we have hardware monitoring, we can trust the most recent brightness
         // value.
-        if self.hw_monitor_path.is_some() && self.most_recent_brightness.is_some() {
-            return Ok(self.most_recent_brightness.unwrap().1);
+        if self.hw_monitor_path.is_some()
+            && let Some((_, brightness)) = self.most_recent_brightness
+        {
+            return Ok(brightness);
         }
         // Otherwise, cache for 1 second.
         if let Some((time, brightness)) = self.most_recent_brightness {

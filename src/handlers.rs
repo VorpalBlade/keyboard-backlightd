@@ -34,10 +34,10 @@ mod ev_dev {
     use std::time::Instant;
 
     use anyhow::Context;
-    use evdev_rs::enums::EventCode;
-    use evdev_rs::enums::EV_SYN;
     use evdev_rs::Device;
     use evdev_rs::ReadFlag;
+    use evdev_rs::enums::EV_SYN;
+    use evdev_rs::enums::EventCode;
     use log::error;
 
     use crate::state::State;
